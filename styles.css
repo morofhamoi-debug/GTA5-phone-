@@ -1,0 +1,20 @@
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #000; }
+body { font-family: Arial, Helvetica, sans-serif; -webkit-tap-highlight-color: transparent; }
+.phone-screen { width: 100%; height: 100vh; height: 100dvh; display: grid; place-items: center; overflow: hidden; background: #000; }
+.artboard { position: relative; width: min(100vw, calc(100dvh * 756 / 2048)); aspect-ratio: 756 / 2048; max-height: 100dvh; flex: none; overflow: hidden; }
+.wallpaper { display: block; width: 100%; height: 100%; object-fit: fill; user-select: none; pointer-events: none; }
+.hotspot { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); transform: translate(-50%, -50%); border: 0; border-radius: 18%; padding: 0; background: transparent; cursor: pointer; touch-action: manipulation; outline: none; }
+.hotspot:active { background: rgba(255,255,255,.13); box-shadow: 0 0 0 2px rgba(255,255,255,.38) inset; transform: translate(-50%, -50%) scale(.94); }
+.hotspot:focus-visible { outline: 2px solid rgba(255,255,255,.8); outline-offset: 2px; }
+.app-screen { position: absolute; inset: 0; background: linear-gradient(160deg,#20242b,#050608 75%); color: #fff; }
+.app-screen[hidden] { display: none; }
+.app-back { position: absolute; top: max(18px, env(safe-area-inset-top)); left: 18px; width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(255,255,255,.13); color: #fff; font-size: 38px; line-height: 1; }
+.app-placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 32px; }
+.eyebrow { color: #9ca3af; letter-spacing: .2em; font-size: 11px; }
+.app-placeholder h1 { margin: 12px 0; font-size: clamp(28px,8vw,42px); }
+.app-placeholder p:last-child { max-width: 270px; color: #b8bec8; line-height: 1.5; }
+@media (prefers-reduced-motion: no-preference) {
+  .app-screen { animation: screen-in .22s ease-out; }
+  @keyframes screen-in { from { opacity: 0; transform: scale(1.015); } to { opacity: 1; transform: scale(1); } }
+}
